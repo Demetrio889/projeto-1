@@ -1,12 +1,468 @@
 
 <!DOCTYPE html>
-<html lang="en"
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTISTA — Digital Art Store</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0b0b;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #242424;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.cart {
+  border: 1px solid #444;
+  padding: 10px 15px;
+  border-radius: 30px;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero {
+  padding: 110px 7% 90px;
+  background: radial-gradient(
+    ellipse at 80% 30%,
+    #292929 0%,
+    #0b0b0b 55%
+  );
+}
+
+.tag {
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 8vw, 85px);
+  max-width: 750px;
+  line-height: 1.05;
+  margin: 25px 0;
+  letter-spacing: -4px;
+}
+
+.hero h1 span {
+  color: #777;
+}
+
+.hero p {
+  color: #999;
+  max-width: 400px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.hero button {
+  margin-top: 30px;
+  padding: 15px 25px;
+  background: white;
+  color: black;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: 25px;
+}
+
+.section-title p {
+  color: #777;
+  font-size: 12px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product {
+  background: #151515;
+  border: 1px solid #252525;
+  overflow: hidden;
+}
+
+.art {
+  height: 270px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 75px;
+  transition: .4s;
+}
+
+.product:hover .art {
+  transform: scale(1.03);
+}
+
+.art1 {
+  background: linear-gradient(135deg,#171717,#655b4c);
+}
+
+.art2 {
+  background: linear-gradient(135deg,#101c26,#526c78);
+}
+
+.art3 {
+  background: linear-gradient(135deg,#351c30,#a16c83);
+}
+
+.art4 {
+  background: linear-gradient(135deg,#252b1e,#727c4b);
+}
+
+.art5 {
+  background: linear-gradient(135deg,#252525,#777777);
+}
+
+.art6 {
+  background: linear-gradient(135deg,#281d17,#a66c43);
+}
+
+.info {
+  padding: 20px;
+}
+
+.info h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.info p {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.buy button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.buy button:hover {
+  background: #bbb;
+}
+
+footer {
+  border-top: 1px solid #252525;
+  padding: 35px 7%;
+  color: #777;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#cartMessage {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  color: black;
+  padding: 15px 20px;
+  display: none;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    display: none;
+  }
+
+  .hero {
+    padding: 85px 7%;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .art {
+    height: 180px;
+    font-size: 55px;
+  }
+
+  .info {
+    padding: 13px;
+  }
+
+  .info h3 {
+    font-size: 14px;
+  }
+
+  .price {
+    font-size: 14px;
+  }
+
+  .buy button {
+    padding: 8px;
+  }
+
+  footer {
+    gap: 15px;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 370px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
+
 <body>
-    
+
+<header>
+  <div class="logo">ARTISTA.</div>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#colecao">Coleção</a>
+    <a href="#sobre">Sobre</a>
+    <button class="cart" onclick="showCart()">
+      CARRINHO (<span id="count">0</span>)
+    </button>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <span class="tag">DIGITAL ART MARKETPLACE</span>
+
+  <h1>
+    Arte que<br>
+    <span>transcende.</span>
+  </h1>
+
+  <p>
+    Explore uma coleção de artes digitais
+    criadas para transformar ideias em
+    experiências visuais únicas.
+  </p>
+
+  <button onclick="document.getElementById('colecao').scrollIntoView({behavior:'smooth'})">
+    EXPLORAR COLEÇÃO →
+  </button>
+</section>
+
+<section class="section" id="colecao">
+
+  <div class="section-title">
+    <h2>Galeria digital.</h2>
+    <p>01 — 06 / COLEÇÃO</p>
+  </div>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="art art1">◈</div>
+      <div class="info">
+        <h3>Abstract One</h3>
+        <p>Arte abstrata · Digital</p>
+        <div class="buy">
+          <span class="price">R$ 19,90</span>
+          <button onclick="addCart('Abstract One',19.90)">ADICIONAR +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="art art2">✦</div>
+      <div class="info">
+        <h3>Blue Dimension</h3>
+        <p>Minimalismo · Digital</p>
+        <div class="buy">
+          <span class="price">R$ 24,90</span>
+          <button onclick="addCart('Blue Dimension',24.90)">ADICIONAR +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="art art3">◉</div>
+      <div class="info">
+        <h3>Pink Vision</h3>
+        <p>Arte contemporânea · Digital</p>
+        <div class="buy">
+          <span class="price">R$ 15,90</span>
+          <button onclick="addCart('Pink Vision',15.90)">ADICIONAR +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="art art4">✺</div>
+      <div class="info">
+        <h3>Organic Nature</h3>
+        <p>Natureza · Digital</p>
+        <div class="buy">
+          <span class="price">R$ 29,90</span>
+          <button onclick="addCart('Organic Nature',29.90)">ADICIONAR +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="art art5">◇</div>
+      <div class="info">
+        <h3>Monochrome</h3>
+        <p>Preto e branco · Digital</p>
+        <div class="buy">
+          <span class="price">R$ 12,90</span>
+          <button onclick="addCart('Monochrome',12.90)">ADICIONAR +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="art art6">✧</div>
+      <div class="info">
+        <h3>Golden Hour</h3>
+        <p>Arte visual · Digital</p>
+        <div class="buy">
+          <span class="price">R$ 22,90</span>
+          <button onclick="addCart('Golden Hour',22.90)">ADICIONAR +</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="sobre">
+  <div class="section-title">
+    <h2>Sobre o ARTISTA.</h2>
+  </div>
+  <p style="color:#999;line-height:1.8;max-width:550px">
+    ARTISTA é um espaço dedicado à criatividade,
+    expressão e identidade visual. Cada criação
+    representa uma maneira diferente de enxergar
+    o mundo através da arte.
+  </p>
+</section>
+
+<footer>
+  <strong>ARTISTA.</strong>
+  <span>© 2026 — DIGITAL ART STORE</span>
+</footer>
+
+<div id="cartMessage"></div>
+
+<script>
+let cart = [];
+
+function addCart(name, price) {
+  cart.push({name, price});
+
+  document.getElementById("count").textContent = cart.length;
+
+  const message = document.getElementById("cartMessage");
+  message.textContent = name + " adicionado ao carrinho!";
+  message.style.display = "block";
+
+  setTimeout(() => {
+    message.style.display = "none";
+  }, 2500);
+}
+
+function showCart() {
+  if (cart.length === 0) {
+    alert("Seu carrinho está vazio.");
+    return;
+  }
+
+  let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  let items = cart.map(item =>
+    item.name + " — R$ " + item.price.toFixed(2).replace(".", ",")
+  ).join("\n");
+
+  alert(
+    "SEU CARRINHO\n\n" +
+    items +
+    "\n\nTOTAL: R$ " +
+    total.toFixed(2).replace(".", ",") +
+    "\n\nCheckout ainda não configurado."
+  );
+}
+</script>
+
 </body>
-</html>                                                                                                                                                                        
+</html>
+>                                                                                                                                                                        
